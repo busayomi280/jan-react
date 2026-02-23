@@ -1,0 +1,16 @@
+
+
+/* Purge custom dashboard styles. Use Tailwind utility classes for all styling. */
+
+.input,
+textarea,
+select {
+  color: #22223b;
+  width: 90%;
+  padding: 10px;
+  border-radius: 9px;
+  border: solid 1px #31242d;
+  background: #f8fafc;
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
