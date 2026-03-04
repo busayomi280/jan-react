@@ -1,6 +1,7 @@
 
 import { useNavigate } from "react-router-dom";
 import { useGetUserProducts } from "./hooks/useGetUserProducts";
+import DeleteProduct from "./DeleteProducts";
 
 export default function UsersProducts() {
     const { products, loading, error } = useGetUserProducts();
@@ -50,15 +51,10 @@ export default function UsersProducts() {
                                 <span>By: {product.user?.firstName} {product.user?.lastName}</span>
                             </div>
                             <span className="text-xs text-gray-400 mt-auto mb-2">Created: {new Date(product.createdAt).toLocaleDateString()}</span>
-                            <div className="flex gap-3 mt-2">
+                            <div className="flex gap-3 mt-2"> 
+                                <DeleteProduct id={product._id} />
                                 <button
-                                    className="flex-1 bg-red-500 hover:bg-red-600 text-white py-2 rounded transition-colors duration-200 font-semibold shadow-sm"
-                                    onClick={() => navigate(`/products/${product._id}/delete`)}
-                                >
-                                    Delete
-                                </button>
-                                <button
-                                    className="flex-1 bg-blue-500 hover:bg-blue-600 text-white py-2 rounded transition-colors duration-200 font-semibold shadow-sm"
+                                    className=" w-[200px] bg-blue-500 hover:bg-blue-600 text-white py-2 rounded transition-colors duration-200 font-semibold shadow-sm"
                                     onClick= {() => navigate(`/products/${product._id}/update`)}
                                 >
                                     Update

@@ -112,13 +112,31 @@ const Navbar = () => {
                 </a>
               </li>
             </ul>
+         {
+            currentuser ? 
+              currentuser?.role === 'admin' ?
 
-            <Link to={"/Register"}><button
+               <Link to={"/admin"}><button
+              type="button"
+              className="bg-white text-gray-600 border border-gray-300 mt-6 text-sm hover:bg-gray-50 active:scale-95 transition-all w-40 h-11 rounded-full"
+            >
+              Go  to Admin
+            </button></Link>  :
+            
+            <Link to={"/dashboard"}><button
+              type="button"
+              className="bg-white text-gray-600 border border-gray-300 mt-6 text-sm hover:bg-gray-50 active:scale-95 transition-all w-40 h-11 rounded-full"
+            >
+              Dashboard
+            </button></Link> 
+            : 
+         <Link to={"/auth"}><button
               type="button"
               className="bg-white text-gray-600 border border-gray-300 mt-6 text-sm hover:bg-gray-50 active:scale-95 transition-all w-40 h-11 rounded-full"
             >
               Get started
-            </button></Link>
+            </button></Link> 
+          }
           </div>
         </nav>
       </div>

@@ -23,6 +23,9 @@ import SingleProduct from "./Pages/Products/SingleProduct";
 import Updateproducts from "./Pages/Products/Updateproducts";
 import DeleteProduct from "./Pages/Products/DeleteProducts";
 import CreateProduct from "./Pages/Products/CreateProduct";
+import AdminLandingPage from "./Pages/admin";
+import AdminLayout from "./Pages/admin/AdminLayout";
+import Users from "./Pages/admin/Users";
 
 export const route = createBrowserRouter([
   {
@@ -64,5 +67,15 @@ export const route = createBrowserRouter([
      {path: 'user', Component: UsersProducts}
     ]
 
+  },
+ 
+  {
+    path: '/admin',
+    Component: AdminLayout,
+    children:[
+      {index:true, Component:AdminLandingPage},
+      {path: 'users', Component: Users},
+      {path: 'products', Component: Products},
+    ]
   }
 ]);
